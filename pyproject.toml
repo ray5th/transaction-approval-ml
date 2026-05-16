@@ -2,6 +2,14 @@
 requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.backends.legacy:build"
 
+# Tells Poetry (used by Streamlit Cloud) not to install this as a package.
+# The app is run directly; src/ is added to PYTHONPATH at runtime.
+[tool.poetry]
+name = "prob-txn-optimizer"
+version = "0.1.0"
+description = "Probabilistic Transaction Optimization using Bayesian Modeling, NLP Embeddings, and XGBoost"
+package-mode = false
+
 [project]
 name = "prob-txn-optimizer"
 version = "0.1.0"
