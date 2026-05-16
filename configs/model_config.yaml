@@ -1,0 +1,30 @@
+xgboost:
+  n_estimators: 500
+  max_depth: 6
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  min_child_weight: 5
+  scale_pos_weight: 1.0
+  eval_metric: "auc"
+  early_stopping_rounds: 30
+  verbosity: 1
+
+calibration:
+  method: "isotonic"   # "isotonic" or "platt"
+  cv: 5
+
+ensemble:
+  weights:
+    xgboost: 0.75
+    logistic: 0.25
+
+actions:
+  - "direct"
+  - "fallback_a"
+  - "fallback_b"
+  - "retry_with_delay"
+
+model_registry:
+  name: "prob-txn-optimizer"
+  stage: "Production"

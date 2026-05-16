@@ -1,0 +1,7 @@
+embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+pca_components: 32
+similarity_top_k: 5
+fraud_pattern_path: "data/fraud_patterns/fraud_descriptions.json"
+batch_size: 256
+device: "cpu"
+nlp_artifacts_dir: "artifacts/nlp"

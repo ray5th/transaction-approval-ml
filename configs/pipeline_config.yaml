@@ -1,0 +1,22 @@
+spark:
+  master: "local[*]"
+  app_name: "prob-txn-optimizer-etl"
+  executor_memory: "4g"
+  driver_memory: "4g"
+
+paths:
+  raw_data: "data/raw/transactions.parquet"
+  processed_data: "data/processed/features.parquet"
+  nlp_artifacts: "artifacts/nlp"
+
+feature_toggles:
+  use_nlp_features: true
+  use_entropy_features: true
+
+windows:
+  retry_velocity_hours: 1
+  approval_rate_days: 7
+  issuer_network_days: 30
+  entropy_lookback_days: 14
+
+amount_buckets: [0, 10, 50, 100, 500, 1000, 5000, 999999]
